@@ -119,6 +119,7 @@ const PR=[
 ];
 const shots=[...document.querySelectorAll('.card')];
 PR.forEach((p,i)=>{
+  if(i>=shots.length)return;
   const card=shots[i];
   let im=card.querySelector('img');
   if(!im){im=document.createElement('img');card.insertBefore(im,card.querySelector('figcaption'))}
