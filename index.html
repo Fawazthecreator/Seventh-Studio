@@ -110,10 +110,13 @@ location.href=e.submitter&&e.submitter.value=='mail'
 
 // Fill in "about", "did" and "images" for each project; empty ones stay hidden.
 const PR=[
-{id:'birmenk',name:'BIRMENK Schools',type:'Results portal, web design, UI/UX',status:'In progress',about:'A school results portal with separate access for teachers, admin and parents.',did:['Parent, teacher and admin portals','Protected result codes','Downloadable PDF report cards'],images:['assets/birmenk-hero.jpg']},
-{id:'herbusiness',name:'HerBusiness Hub Africa',type:'Logo design',about:'',did:[],images:['assets/herbusiness-hero.jpg']},
-{id:'scriptnest',name:'Script Nest',type:'Brand identity',about:'Brand identity for an ebook brand.',did:[],images:['assets/scriptnest-hero.jpeg']},
-{id:'monisola',name:'Monisola',type:'Brand identity, fashion',about:'Brand identity for a fashion brand.',did:[],images:['assets/monisola-hero.jpeg']}];
+{id:'birmenk',page:'birkenk',name:'BIRMENK Schools',type:'Results portal, web design, UI/UX',status:'In progress',about:'A school results portal with separate access for teachers, admin and students.',did:['Student, teacher and admin portals','Protected result access','Online report cards'],images:['assets/birmenk-hero.jpg']},
+{id:'herbusiness',page:'hbha',name:'HerBusiness Hub Africa',type:'Logo design, brand identity',about:'A visual identity for an African women’s business community.',did:['Brand identity','Logo concept and visual system'],images:['assets/herbusiness-hero.jpg']},
+{id:'scriptnest',page:'scriptnest',name:'ScriptNest',type:'Brand identity, publishing platform',about:'A publishing identity created around a home for Nigerian writers and their stories.',did:['Logo and icon system','Digital brand direction'],images:['assets/scriptnest-hero.jpeg']},
+{id:'monisola',page:'monisola',name:'Monisola',type:'Fashion brand identity',about:'A refined identity designed to help a growing fashion label express a premium feel.',did:['Wordmark','Standalone brand mark','Brand applications'],images:['assets/monisola-hero.jpeg']},
+{id:'sizzle-n-serve',page:'sizzle-n-serve',name:'Sizzle N Serve',type:'Restaurant brand identity',about:'A lively food identity built around heat, energy and memorable service.',did:['Logo design','Restaurant brand applications'],images:[]},
+{id:'i-cook-meals',page:'i-cook-meals',name:'I Cook Meals',type:'Food brand identity',about:'A warm, approachable identity for a food brand centred on homemade care.',did:['Logo design','Food brand applications'],images:[]}
+];
 const shots=[...document.querySelectorAll('.card')];
 PR.forEach((p,i)=>{
   const card=shots[i];
@@ -121,10 +124,10 @@ PR.forEach((p,i)=>{
   if(!im){im=document.createElement('img');card.insertBefore(im,card.querySelector('figcaption'))}
   im.src=p.images[0];im.alt=p.name+' project preview';im.loading='lazy';
   const name=card.querySelector('.name');if(name)name.remove();
-  card.onclick=()=>location.hash='work-'+p.id;
+  card.onclick=()=>location.href='projects/'+p.page+'.html';
 });
 const art=(p,c='')=>'<div class="shot '+c+'">'+(p.images[0]?'<img src="'+p.images[0]+'" alt="'+p.name+'">':p.name)+'</div>';
-const tile=p=>'<a class="tile" href="#work-'+p.id+'">'+art(p)+'<div class="txt"><b>'+p.name+'</b><small>'+p.type+'</small></div></a>';
+const tile=p=>'<a class="tile" href="projects/'+p.page+'.html">'+art(p)+'<div class="txt"><b>'+p.name+'</b><small>'+p.type+'</small></div></a>';
 const services=document.querySelector('#home details').parentNode.innerHTML.replaceAll('name="s"','name="v"');
 const home=document.getElementById('home'),page=document.getElementById('page');
 // Each block: heading, text, picture needed, picture link.
