@@ -88,7 +88,7 @@ const h=document.createElement("h2");h.textContent=b.title;section.append(h);
 const para=document.createElement("p");para.textContent=b.text;section.append(para);
 if(!b.noImage){
 const fig=document.createElement("figure");fig.className="visual";
-const img=document.createElement("img");img.alt=b.alt;img.loading="lazy";
+const img=document.createElement("img");img.alt=b.alt;img.loading="eager";img.decoding="async";
 const placeholder=document.createElement("div");placeholder.className="placeholder";
 const mark=document.createElement("div");mark.className="mark";mark.textContent="＋";
 const strong=document.createElement("strong");strong.textContent="Image to be added";
