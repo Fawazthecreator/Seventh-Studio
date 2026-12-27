@@ -95,7 +95,7 @@ const strong=document.createElement("strong");strong.textContent="Image to be ad
 const span=document.createElement("span");span.textContent=b.alt;
 placeholder.append(mark,strong,span);fig.append(img,placeholder);
 const cap=document.createElement("figcaption");cap.textContent="Image file: "+b.image[0];fig.append(cap);
-let index=0;const tryNext=()=>{if(index>=b.image.length)return;img.src="/assets/projects/"+root.dataset.projectFolder+"/"+b.image[index++];};
+let index=0;const tryNext=()=>{if(index>=b.image.length)return;img.src="../assets/projects/"+root.dataset.projectFolder+"/"+b.image[index++];};
 img.onload=()=>fig.classList.add("loaded");img.onerror=tryNext;tryNext();
 section.append(fig);
 }
